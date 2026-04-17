@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ветеринарная клиника "Пушистик"</title>
+    <style>
+        body {
+            background-color: #e8f5e9;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2e7d32;
+            font-size: 32px;
+            padding: 20px 0 10px;
+        }
+
+        h2 {
+            text-align: left;
+            color: #1b5e20;
+            font-size: 24px;
+            margin-top: 30px;
+            padding-left: 20px;
+        }
+
+        h3 {
+            text-align: right;
+            color: #388e3c;
+            font-size: 20px;
+            padding-right: 20px;
+        }
+
+        .center-text {
+            text-align: center;
+            margin: 15px 20px;
+        }
+
+        .left-text {
+            text-align: left;
+            margin: 15px 20px;
+        }
+
+        .right-text {
+            text-align: right;
+            margin: 15px 20px;
+        }
+
+        .justify-text {
+            text-align: justify;
+            margin: 15px 20px;
+        }
+
+        .bold-text {
+            font-weight: bold;
+        }
+
+        .italic-text {
+            font-style: italic;
+        }
+
+        .underline-text {
+            text-decoration: underline;
+        }
+
+        .red-text {
+            color: #c62828;
+        }
+
+        .blue-text {
+            color: #1565c0;
+        }
+
+        .orange-text {
+            color: #e65100;
+        }
+
+        .green-text {
+            color: #2e7d32;
+        }
+
+        .image-container {
+            text-align: center;
+            margin: 20px;
+        }
+
+        .image-container img {
+            width: 400px;
+            max-width: 90%;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .image-container p {
+            font-style: italic;
+            color: #555;
+            margin-top: 8px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: 20px auto;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            border: 1px solid #a5d6a7;
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #66bb6a;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f1f8e9;
+        }
+
+        ul {
+            margin: 15px 40px;
+            list-style-type: disc;
+        }
+
+        ol {
+            margin: 15px 40px;
+            list-style-type: decimal;
+        }
+
+        li {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        .nav {
+            background-color: #2e7d32;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: white;
+            font-size: 18px;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-link:hover {
+            background-color: #1b5e20;
+            text-decoration: none;
+        }
+
+        .nav-link.active {
+            background-color: #1b5e20;
+        }
+
+        .page-link {
+            color: #a5d6a7;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .page-link:hover {
+            text-decoration: underline;
+            color: #e8f5e9;
+        }
+
+        .footer {
+            background-color: #2e7d32;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        .highlight-box {
+            background: white;
+            border-left: 5px solid #66bb6a;
+            padding: 15px 20px;
+            margin: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin: 10px 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .doctor-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #c8e6c9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .doctor-info h4 {
+            margin: 0 0 5px;
+            color: #2e7d32;
+        }
+
+        .doctor-info p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        a.link-external {
+            color: #1565c0;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a.link-external:hover {
+            text-decoration: underline;
+            color: #0d47a1;
+        }
+
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e8f5e9;
+        }
+
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-item .day {
+            font-weight: bold;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <div class="nav">
+        <span class="nav-link active" id="nav-home" onclick="goToPage('home')">Главная</span>
+        <span class="nav-link" id="nav-about" onclick="goToPage('about')">О клинике</span>
+    </div>
+
+    <!-- PAGE 1: HOME -->
+    <div class="page active" id="page-home">
+
+        <h1>🐾 Ветеринарная клиника "Пушистик"</h1>
+        <p class="center-text" style="font-size: 18px; color: #555;">
+            Мы заботимся о здоровье ваших питомцев с 2010 года!
+        </p>
+
+        <div class="image-container">
+            <img src="photo1.png" alt="Ветеринар осматривает собаку">
+            <p>Наши специалисты осматривают каждого пациента с любовью</p>
+        </div>
+
+        <h2>1. О нашей клинике</h2>
+
+        <p class="justify-text">
+            <span class="bold-text">Ветеринарная клиника "Пушистик"</span> — это современная клиника, где работают 
+            <span class="italic-text">опытные специалисты</span> с многолетним стажем. Мы используем 
+            <span class="underline-text">новейшее оборудование</span> для диагностики и лечения ваших питомцев.
+        </p>
+
+        <div class="highlight-box">
+            <p class="red-text bold-text">️ Важно!</p>
+            <p class="justify-text">
+                Регулярные профилактические осмотры помогут выявить заболевания на ранних стадиях.
+                <span class="blue-text">Рекомендуем посещать ветеринара не реже одного раза в год.</span>
+            </p>
+        </div>
+
+        <h2>2. Наши услуги</h2>
+
+        <p class="left-text">
+            Мы предоставляем <span class="orange-text">полный спектр</span> ветеринарных услуг:
+        </p>
+
+        <ul>
+            <li><span class="bold-text">Терапия</span> — лечение инфекционных и внутренних заболеваний</li>
+            <li><span class="italic-text">Хирургия</span> — плановые и экстренные операции</li>
+            <li><span class="underline-text">Стоматология</span> — чистка зубов и удаление</li>
+            <li><span class="blue-text">Вакцинация</span> — плановые прививки для собак и кошек</li>
+            <li><span class="green-text">Груминг</span> — стрижка и уход за шерстью</li>
+        </ul>
+
+        <h2>3. Цены на услуги</h2>
+
+        <table>
+            <tr>
+                <th>Услуга</th>
+                <th>Собаки</th>
+                <th>Кошки</th>
+            </tr>
+            <tr>
+                <td>Первичный осмотр</td>
+                <td>1 500 ₽</td>
+                <td>1 200 ₽</td>
+            </tr>
+            <tr>
+                <td>Вакцинация</td>
+                <td>2 000 ₽</td>
+                <td>1 800 ₽</td>
+            </tr>
+            <tr>
+                <td rowspan="2">Хирургия</td>
+                <td>от 5 000 ₽</td>
+                <td>от 4 000 ₽</td>
+            </tr>
+            <tr>
+                <td colspan="2">Цена зависит от сложности операции</td>
+            </tr>
+            <tr>
+                <td colspan="3" style="background-color: #fff3e0; font-style: italic;">
+                    * При записи через сайт скидка 10% на первый приём
+                </td>
+            </tr>
+        </table>
+
+        <h3>Запишитесь прямо сейчас!</h3>
+
+        <p class="center-text">
+            <span class="italic-text">Позвоните нам:</span> <span class="bold-text orange-text">+7 (999) 123-45-67</span><br>
+            <span class="underline-text">Или посетите:</span> 
+            <a class="link-external" href="https://www.zooplus.ru" target="_blank">https://www.zooplus.ru</a>
+        </p>
+
+        <div class="image-container">
+            <img src="photo2.png" alt="Ветеринар осматривает кошку">
+            <p>Забота о каждом пациенте — наш главный приоритет</p>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 Ветеринарная клиника "Пушистик" | <span class="page-link" onclick="goToPage('about')">О клинике →</span></p>
+        </div>
+    </div>
+
+    <!-- PAGE 2: ABOUT -->
+    <div class="page" id="page-about">
+
+        <h1> О нашей клинике</h1>
+
+        <p class="center-text" style="font-size: 18px; color: #555;">
+            <span class="italic-text">Более 15 лет</span> мы помогаем вашим питомцам быть здоровыми и счастливыми
+        </p>
+
+        <div class="image-container">
+            <img src="photo3.png" alt="Современное оборудование клиники">
+            <p>Наша клиника оснащена современным медицинским оборудованием</p>
+        </div>
+
+        <h2>1. Наши специалисты</h2>
+
+        <p class="justify-text">
+            В клинике <span class="bold-text">"Пушистик"</span> работают <span class="italic-text">квалифицированные ветеринары</span>, 
+            каждый из которых имеет <span class="underline-text">более 10 лет опыта</span> работы.
+        </p>
+
+        <div class="doctor-card">
+            <div class="doctor-avatar">👩‍⚕️</div>
+            <div class="doctor-info">
+                <h4 class="orange-text">Иванова Мария Сергеевна</h4>
+                <p>Главный ветеринар, стаж — 18 лет. Специализация: <span class="blue-text">терапия и диагностика</span></p>
+            </div>
+        </div>
+
+        <div class="doctor-card">
+            <div class="doctor-avatar">👨‍⚕️</div>
+            <div class="doctor-info">
+                <h4 class="orange-text">Петров Алексей Николаевич</h4>
+                <p>Хирург, стаж — 12 лет. Специализация: <span class="red-text">ортопедия и мягкотканная хирургия</span></p>
+            </div>
+        </div>
+
+        <div class="doctor-card">
+            <div class="doctor-avatar">👩⚕️</div>
+            <div class="doctor-info">
+                <h4 class="orange-text">Сидорова Елена Викторовна</h4>
+                <p>Дерматолог, стаж — 8 лет. Специализация: <span class="green-text">дерматология и аллергология</span></p>
+            </div>
+        </div>
+
+        <h2>2. Режим работы</h2>
+
+        <p class="left-text">
+            Мы работаем <span class="bold-text red-text">без выходных</span>, чтобы помочь вашему питомцу в любой момент:
+        </p>
+
+        <ol>
+            <li><span class="bold-text">Понедельник — Пятница:</span> с 8:00 до 22:00</li>
+            <li><span class="bold-text">Суббота:</span> с 9:00 до 20:00</li>
+            <li><span class="bold-text">Воскресенье:</span> с 10:00 до 18:00</li>
+        </ol>
+
+        <div class="highlight-box">
+            <p class="center-text">
+                <span class="italic-text green-text bold-text">🚑 Экстренная помощь доступна круглосуточно!</span><br>
+                <span class="blue-text underline-text">Телефон экстренной линии: +7 (999) 123-45-67</span>
+            </p>
+        </div>
+
+        <h2>3. Как до нас добраться</h2>
+
+        <p class="justify-text">
+            Наша клиника расположена по адресу: <span class="bold-text orange-text">г. Москва, ул. Ветеринарная, д. 15</span>. 
+            Рядом находится <span class="italic-text">остановка "Парк Победы"</span>. 
+            Мы находимся в <span class="underline-text">шаговой доступности</span> от метро.
+        </p>
+
+        <ul>
+            <li><span class="blue-text">На метро:</span> станция "Парк Победы", выход №3, далее 5 минут пешком</li>
+            <li><span class="green-text">На автобусе:</span> маршруты №12, №45, №78 до остановки "Ветклиника"</li>
+            <li><span class="orange-text">На машине:</span> бесплатная парковка перед зданием</li>
+        </ul>
+
+        <table>
+            <tr>
+                <th colspan="3"> Контактная информация</th>
+            </tr>
+            <tr>
+                <td rowspan="2" style="background-color: #e3f2fd;"><span class="bold-text blue-text">📞 Телефон</span></td>
+                <td colspan="2">+7 (999) 123-45-67</td>
+            </tr>
+            <tr>
+                <td colspan="2">+7 (999) 765-43-21 (экстренная)</td>
+            </tr>
+            <tr>
+                <td><span class="bold-text green-text"> Email</span></td>
+                <td colspan="2">info@pushistik-vet.ru</td>
+            </tr>
+            <tr>
+                <td><span class="bold-text orange-text">🌐 Сайт</span></td>
+                <td colspan="2"><a class="link-external" href="https://www.zooplus.ru" target="_blank">www.zooplus.ru</a></td>
+            </tr>
+        </table>
+
+        <h3>Приходите, мы всегда рады помочь!</h3>
+
+        <p class="center-text">
+            <span class="italic-text">Назад на главную:</span> 
+            <span class="page-link" onclick="goToPage('home')" style="color: #2e7d32;">← Главная страница</span>
+        </p>
+
+        <div class="footer">
+            <p>© 2026 Ветеринарная клиника "Пушистик" | <span class="page-link" onclick="goToPage('home')">← На главную</span></p>
+        </div>
+    </div>
+
+    <script>
+        function goToPage(pageId) {
+            document.getElementById('page-home').classList.remove('active');
+            document.getElementById('page-about').classList.remove('active');
+            document.getElementById('nav-home').classList.remove('active');
+            document.getElementById('nav-about').classList.remove('active');
+
+            if (pageId === 'home') {
+                document.getElementById('page-home').classList.add('active');
+                document.getElementById('nav-home').classList.add('active');
+            } else if (pageId === 'about') {
+                document.getElementById('page-about').classList.add('active');
+                document.getElementById('nav-about').classList.add('active');
+            }
+
+            window.scrollTo(0, 0);
+        }
+    </script>
+
+</body>
+</html>
+
